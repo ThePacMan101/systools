@@ -210,9 +210,9 @@ int main(int argc, char *argv[]) {
 
     if (OPTION_VERBOSE) {
         if (n_extensions == 0) {
-            fprintf(stdout, "found " BL "0" NO " extensions.\n");
+            fprintf(stdout, "Found " BL "0" NO " extensions.\n");
         } else {
-            fprintf(stdout, "found " BL "%d" NO " extension%s: ", n_extensions,
+            fprintf(stdout, "Found " BL "%d" NO " extension%s: ", n_extensions,
                     n_extensions == 1 ? "" : "s");
             fprintf(stdout, "'%s'", extensions[0]);
             for (int i = 1; i < n_extensions; ++i) {
@@ -225,7 +225,7 @@ int main(int argc, char *argv[]) {
     if (OPTION_NUMBER_OF_FILES) {
         fprintf(stdout, "\n");
         if (n_extensions > 0)
-            fprintf(stdout, "moved: " BL "%d" NO " file%s into " BL "%s/" NO "",
+            fprintf(stdout, "Moved: " BL "%d" NO " file%s into " BL "%s/" NO "",
                     n_moved[0], n_moved[0] == 1 ? "" : "s", extensions[0]);
         for (int i = 1; i < n_extensions - 1; ++i) {
             fprintf(stdout,
@@ -345,14 +345,22 @@ int main(int argc, char *argv[]) {
         if(n_files == 0){
             fprintf(stdout, "No files moved.\n");
         }else{
+            int largest_size = sizes[indexes[n_files-1]];
+            int digits = 0;
+            while(largest_size > 0){
+                largest_size = largest_size/10;
+                digits++;
+            }
 
             fprintf(stdout, "Files moved: ");
-            fprintf(stdout, YE "%08zu" NO ": " BL "%s\n" NO,
+            fprintf(stdout, YE "%0*zu" NO " : " BL "%s\n" NO,
+            digits,
             sizes[indexes[0]],
             names[indexes[0]]);
             for (int i = 1; i < n_files; ++i) {
                 fprintf(stdout, "             ");
-                fprintf(stdout, YE "%08zu" NO ": " BL "%s\n" NO,
+                fprintf(stdout, YE "%0*zu" NO " : " BL "%s\n" NO,
+                digits,
                 sizes[indexes[i]],
                 names[indexes[i]]);
             }
