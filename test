@@ -1,0 +1,7 @@
+#!/usr/bin/sh
+
+rm -rf example-cp/
+
+cp -r example/ example-cp
+
+./build && bin/organize -t example-cp $1
