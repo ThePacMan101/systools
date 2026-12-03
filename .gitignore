@@ -3,3 +3,5 @@ bin/*
 example
 example-cp
 .clang-format
+dir1
+dir2
