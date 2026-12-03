@@ -355,9 +355,9 @@ int main(int argc, char *argv[]) {
             fprintf(stdout, "Files moved: ");
             fprintf(stdout, YE "%0*zu" NO " : " BL "%s\n" NO,
             digits,
-            sizes[indexes[0]],
-            names[indexes[0]]);
-            for (int i = 1; i < n_files; ++i) {
+            sizes[indexes[n_files-1]],
+            names[indexes[n_files-1]]);
+            for (int i = n_files-2; i >= 0; --i) {
                 fprintf(stdout, "             ");
                 fprintf(stdout, YE "%0*zu" NO " : " BL "%s\n" NO,
                 digits,
