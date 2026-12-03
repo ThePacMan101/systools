@@ -85,33 +85,6 @@ void parse_args(int argc, char* argv[]){
     }
 }
 
-
-// struct dyn_header{
-//     size_t max_sz;
-//     size_t curr_sz;
-// };
-// #define dyn_push(arr,x)                                                    |
-// do{                                                                        |
-//    if((arr) == NULL){                                                      |
-//        struct dyn_header *;                                                |
-//        head = malloc(sizeof(struct dyn_header) + 32*sizeof((arr)[0]));     |
-//        head->max_sz  = 32; /* default initial capacity*/                   |
-//        head->curr_sz = 0;                                                  |
-//        arr = head+1;                                                       |
-//        arr[head->curr_sz++] = (x);                                         |
-//    }else{                                                                  |
-//        struct dyn_header *head = (struct dyn_header*) ((arr)-1);           |
-//        if(head->curr_sz < head->max_sz){                                   |
-//            (arr)[head->curr_sz++] = (x);                                   |
-//            break;                                                          |
-//        }                                                                   |
-//        size_t new_sz = 1.5 * head->curr_sz;                                |
-//        head = realloc(head,                                                |
-//        sizeof(struct dyn_header) + new_sz*sizeof((arr)[0]));               |
-//    }                                                                       |
-// }while(false)
-// #define dyn_size(arr) (((arr)-1)->curr_sz)
-
 char* get_extension( char* file_name){
     size_t len = strlen(file_name);
     if(len <= 0){
