@@ -1,0 +1,9 @@
+#!/usr/bin/sh
+
+rm -rf dir2/
+
+./build && bin/backup $@ dir1 dir2
+
+echo "checando diferenças:"
+
+diff dir1 dir2
