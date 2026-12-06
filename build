@@ -2,9 +2,9 @@
 
 # args are additional CFLAGS
 
-gcc organize.c -o bin/organize -pedantic -std=gnu99 -Wall -Wextra $1
+gcc organize.c -o bin/organize -pedantic -std=gnu99 -Wall -Wextra $@
 
-gcc backup.c -o bin/backup -pedantic -std=gnu99 -Wall -Wextra $1
+gcc backup.c -o bin/backup -pedantic -std=gnu99 -Wall -Wextra $@
 
-gcc usage.c -o bin/usage -pedantic -std=gnu99 -Wall -Wextra $1
+gcc usage.c -o bin/usage -pedantic -std=gnu99 -Wall -Wextra $@
 
