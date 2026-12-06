@@ -1,0 +1,9 @@
+#!/usr/bin/sh
+
+rm -f resources.log
+
+./build && bin/usage $@
+
+echo "showing resources.log ..."
+
+less resources.log
