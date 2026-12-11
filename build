@@ -8,3 +8,5 @@ gcc backup.c -o bin/backup -pedantic -std=gnu99 -Wall -Wextra $@
 
 gcc usage.c -o bin/usage -pedantic -std=gnu99 -Wall -Wextra $@
 
+gcc squigly.c -o bin/squigly -Wall -Wextra $@
+
